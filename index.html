@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+    name="viewport"
+    content="
+        width=device-width,
+        initial-scale=1,
+        maximum-scale=1,
+        user-scalable=no,
+        viewport-fit=cover
+    "
+    >
+
+
+    <title>Our Journey ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            overflow-x:hidden;
+            font-family:'Poppins',sans-serif;
+            background:#0f0f0f;
+            color:white;
+        }
+
+/* MAIN */
+
+.main{
+
+    position:relative;
+    min-height:9900px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.55)),
+    url('https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/ours_together.JPG');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    /* IMPORTANT iOS FIX */
+    background-attachment:scroll;
+
+    width:100%;
+}
+
+
+/* TITLE */
+
+.hero{
+
+    position:sticky;
+    top:0;
+
+    width:100%;
+    padding:40px 40px 20px;
+
+    z-index:100;
+
+    backdrop-filter:blur(6px);
+
+}
+
+.hero h1{
+
+    font-size:5rem;
+    font-family:'Great Vibes',cursive;
+    color:#fff;
+
+}
+
+.hero p{
+
+    margin-top:10px;
+    color:#f3d6df;
+    line-height:2;
+
+}
+
+/* SVG ROAD */
+
+svg{
+
+    position:absolute;
+    top:398px;
+    left:0;
+
+    width:100%;
+    height:9500px;
+
+    z-index:1;
+
+}
+
+path{
+
+    fill:none;
+
+    stroke:#ffd6e5;
+
+    stroke-width:8;
+
+    stroke-linecap:round;
+
+    stroke-dasharray:18 18;
+
+    opacity:0.85;
+
+    filter:drop-shadow(0 0 15px #ff8ab5);
+
+}
+
+/* Button */
+.music-btn{
+    margin-top:25px;
+    background:#fff;
+    color:#ff5f8f;
+    border:none;
+    padding:14px 28px;
+    border-radius:40px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.music-btn:hover{
+    transform:scale(1.08);
+}
+
+#musicToggle{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    width:60px;
+    height:60px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.08);
+
+    border:2px solid rgba(255,255,255,0.25);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.15),
+        0 0 50px rgba(255,105,180,0.25);
+
+    transition:all 0.4s ease;
+
+    z-index:9999;
+
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+#musicToggle:hover{
+    transform:scale(1.1);
+}
+
+/* CARDS */
+
+.memory-card{
+
+    position:absolute;
+
+    width:300px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.18);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+    transition:0.4s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+}
+
+.memory-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+    background:rgba(255,255,255,0.18);
+
+}
+
+/* DATE */
+
+.memory-date{
+
+    color:#ffb7cd;
+
+    font-size:0.95rem;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+/* TITLE */
+
+.memory-title{
+
+    font-size:1.4rem;
+
+    line-height:1.6;
+
+    font-weight:500;
+
+}
+
+/* POPUP */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,0.7);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:0.5s;
+
+    z-index:999;
+
+}
+
+.popup.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* POPUP CARD */
+
+.popup-card{
+
+    width:92%;
+    max-width:500px;
+
+    max-height:85vh;
+
+    overflow-y:auto;
+
+    background:white;
+    color:#333;
+
+    border-radius:30px;
+
+    padding:28px;
+
+    position:relative;
+
+    animation:popupAnim 0.5s ease;
+}
+
+@keyframes popupAnim{
+
+    from{
+
+        transform:translateY(40px) scale(0.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:translateY(0px) scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* CLOSE */
+
+.close-btn{
+
+    position:absolute;
+
+    right:25px;
+
+    top:20px;
+
+    cursor:pointer;
+
+    font-size:1.2rem;
+
+}
+
+/* POPUP CONTENT */
+
+.popup-date{
+
+    color:#ff5f95;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+}
+
+.popup-title{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+
+    color:#111;
+
+}
+
+.popup-text{
+
+    line-height:2;
+
+    color:#555;
+
+}
+
+/* HOVER COUPLE */
+
+.hover-couple{
+
+    position:fixed;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    transition:
+    left 0.12s linear,
+    top 0.12s linear;
+
+}
+
+.hover-couple img{
+
+    width:90px;
+
+    height:auto;
+
+    filter:drop-shadow(0 8px 15px rgba(0,0,0,0.35));
+
+    animation:floatCouple 2s ease-in-out infinite;
+
+}
+
+@keyframes floatCouple{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* MEMORY DOT */
+
+.memory-dot{
+
+    position:absolute;
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:#ff7aa8;
+
+    border:4px solid white;
+
+    z-index:15;
+
+    box-shadow:
+    0 0 15px #ff7aa8,
+    0 0 30px #ff7aa8;
+
+    animation:pulseDot 2s infinite;
+
+}
+
+/* PULSE */
+
+@keyframes pulseDot{
+
+    0%{
+
+        transform:scale(1);
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.2);
+        opacity:0.8;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+        opacity:1;
+
+    }
+
+}
+
+/* CONNECTOR LINE */
+
+.connector{
+
+    position:absolute;
+
+    height:3px;
+
+    background:linear-gradient(to right,#ffd6e5,#ff7aa8);
+
+    z-index:3;
+
+    border-radius:20px;
+
+    opacity:0.9;
+
+    box-shadow:0 0 10px #ff7aa8;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+    .hero{
+        padding:25px 18px;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+        line-height:1.2;
+        text-align:center;
+    }
+
+    .hero p{
+        font-size:0.95rem;
+        line-height:1.7;
+        text-align:center;
+    }
+
+    .hover-couple{
+        display:none;
+    }
+
+    .memory-card{
+
+        width:78% !important;
+
+        left:50% !important;
+        right:auto !important;
+
+        transform:translateX(-50%) !important;
+
+        padding:18px;
+
+    }
+
+    .memory-title{
+        font-size:1rem;
+        line-height:1.5;
+    }
+
+    .memory-date{
+        font-size:0.85rem;
+    }
+
+    .connector{
+        display:none;
+    }
+
+    svg{
+        width:160%;
+        left:-30%;
+    }
+
+    #musicToggle{
+
+        width:58px;
+        height:58px;
+
+        right:18px;
+        bottom:25px;
+
+        font-size:22px;
+    }
+
+    .popup-title{
+        font-size:2.2rem;
+    }
+
+    .popup-text{
+        line-height:1.8;
+        font-size:0.95rem;
+    }
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HOVER COUPLE -->
+
+<div class="hover-couple" id="hoverCouple">
+
+    <img src="https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/ours.png">
+
+</div>
+
+<!-- MAIN -->
+
+<section class="main">
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            Our Journey:
+            Love in Memories ❤️
+        </h1>
+
+        <p>
+            Every turn of this road carries a memory.
+            <br>
+            Every moment still holds a part of us.
+        </p>
+
+    </div>
+
+    <!-- ROAD -->
+
+    <svg viewBox="0 0 1000 8000" preserveAspectRatio="none">
+
+        <path d="
+        M 500 0
+
+        C 200 300, 800 600, 500 900
+        C 200 1200, 800 1500, 500 1800
+        C 200 2100, 800 2400, 500 2700
+        C 200 3000, 800 3300, 500 3600
+        C 200 3900, 800 4200, 500 4500
+        C 200 4800, 800 5100, 500 5400
+        C 200 5700, 800 6000, 500 6300
+        C 200 6600, 800 6900, 500 7200
+        C 200 7500, 800 7800, 500 8100
+        C 200 8400, 800 8700, 500 9000
+        C 300 9200, 800 9200, 500 9200
+        
+
+        " />
+
+    </svg>
+
+    <!-- CARDS -->
+
+<!-- 1 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:380px;
+        left:49.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:390px;
+        left:26%;
+        width:23.5%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:350px; left:12%;"
+    onclick="openPopup(
+        '11th Jan 2017',
+        'The First Message ✨',
+        'Diljit was coming to college and all I wanted was tickets. Little did I know that one random Instagram message would slowly become one of the most important moments of my life.'
+    )"
+>
+    <div class="memory-date">
+        11th Jan 2017
+    </div>
+
+    <div class="memory-title">
+        First Message Instagram ❤️
+    </div>
+</div>
+
+<!-- 2 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:770px;
+        left:43.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:780px;
+        left:44%;
+        width:32%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:650px; right:10%;"
+    onclick="openPopup(
+        '9th Oct 2017',
+        'The First Meeting 🌸',
+        'You came just before your presentation and somehow that small moment became unforgettable forever. I still remember how special it felt seeing you there.'
+    )"
+>
+    <div class="memory-date">
+        9th Oct 2017
+    </div>
+
+    <div class="memory-title">
+        First Meeting Outside College
+    </div>
+</div>
+
+<!-- 3 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:1000px;
+        left:52.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:1010px;
+        left:30%;
+        width:22.5%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:950px; left:15%;"
+    onclick="openPopup(
+        '09th Aug 2018',
+        'Epicuria Days ✨',
+        'Meeting after college felt different and you teased me a lot that day. More real. More special.'
+    )"
+>
+    <div class="memory-date">
+        09th Aug 2018
+    </div>
+
+    <div class="memory-title">
+        First Meet at Epicuria
+    </div>
+</div>
+
+<!-- 4 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:1300px;
+        left:57.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:1310px;
+        left:57.5%;
+        width:14%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:1250px; right:14%;"
+    onclick="openPopup(
+        '13th Oct 2018',
+        'BlackJack Cafe 🍟',
+        'Favourite Fries, conversations and most comfort. Love slowly started feeling like home.'
+    )"
+>
+    <div class="memory-date">
+        13th Oct 2018
+    </div>
+
+    <div class="memory-title">
+        First Cafe Visit
+    </div>
+</div>
+
+<!-- 5 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:1600px;
+        left:42%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:1610px;
+        left:26%;
+        width:16%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:1550px; left:12%;"
+    onclick="openPopup(
+        '01st Nov 2018',
+        'First Movie Together 🎬',
+        'I still don’t know how it happened so naturally, but somehow our first movie together became one of the sweetest memories. It was Badhai Ho - Ours only movie with SOFA recliners C3,C4 seat number'
+    )"
+>
+    <div class="memory-date">
+        01st Nov 2018
+    </div>
+
+    <div class="memory-title">
+        First Movie Together
+    </div>
+</div>
+
+<!-- 6 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:1900px;
+        left:46%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:1910px;
+        left:46%;
+        width:26%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:1850px; right:13%;"
+    onclick="openPopup(
+        '17th Dec 2018',
+        'CP Memories ❤️',
+        'That Captain America keychain wasn’t just a gift. It became a memory I still hold close and attached to my car key.'
+    )"
+>
+    <div class="memory-date">
+        17th Dec 2018
+    </div>
+
+    <div class="memory-title">
+        First CP Visit
+    </div>
+</div>
+
+<!-- 7 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:2190px;
+        left:56.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:2200px;
+        left:26%;
+        width:31%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:2150px; left:12%;"
+    onclick="openPopup(
+        '02nd Jan 2019',
+        '11:11 Journey ✨',
+        'We started wishing each other Happy 11:11. Every wish felt luckier because somehow life had already given me you. Our TIMINGSSSS '
+    )"
+>
+    <div class="memory-date">
+        02nd Jan 2019
+    </div>
+
+    <div class="memory-title">
+        Happy 11:11 Journey
+    </div>
+</div>
+
+<!-- 8 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:2500px;
+        left:51.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:2510px;
+        left:52%;
+        width:24%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:2450px; right:10%;"
+    onclick="openPopup(
+        '5th Feb 2019',
+        'Starbucks & Proposal 💍',
+        'Somewhere between coffee and nervous smiles, my heart chose you completely.'
+    )"
+>
+    <div class="memory-date">
+        5th Feb 2019
+    </div>
+
+    <div class="memory-title">
+        First Starbucks Together
+    </div>
+</div>
+
+<!-- 9 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:2790px;
+        left:41%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:2800px;
+        left:26%;
+        width:15.5%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:2750px; left:12%;"
+    onclick="openPopup(
+        '28th Feb 2019',
+        'Driving First Time 🚗',
+        'I still remember the excitement and nervousness of you driving for the first time.'
+    )"
+>
+    <div class="memory-date">
+        28th Feb 2019
+    </div>
+
+    <div class="memory-title">
+        Drove Car First Time
+    </div>
+</div>
+
+<!-- 10 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:3100px;
+        left:51.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:3110px;
+        left:52%;
+        width:24%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:3050px; right:10%;"
+    onclick="openPopup(
+        '28th March 2019',
+        'SDA Momos 🌮',
+        'Till date, that tiny spot still tastes like comfort and memories.'
+    )"
+>
+    <div class="memory-date">
+        28th March 2019
+    </div>
+
+    <div class="memory-title">
+        SDA Momos Forever Fav
+    </div>
+</div>
+
+<!-- 11 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:3400px;
+        left:58%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:3410px;
+        left:26%;
+        width:32%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:3350px; left:12%;"
+    onclick="openPopup(
+        '3rd May 2019',
+        'Scooty Ride 🛵',
+        'It was just a scooty ride... but somehow it felt incredibly special.'
+    )"
+>
+    <div class="memory-date">
+        3rd May 2019
+    </div>
+
+    <div class="memory-title">
+        First Scooty Ride
+    </div>
+</div>
+
+<!-- 12 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:3700px;
+        left:43%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:3710px;
+        left:43%;
+        width:32%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:3650px; right:10%;"
+    onclick="openPopup(
+        '19th June 2019',
+        'Unexpected Long Drive 🌙',
+        'Late roads, long conversations and Amrik Sukhdev memories that still feel warm.'
+    )"
+>
+    <div class="memory-date">
+        19th June 2019
+    </div>
+
+    <div class="memory-title">
+        Unexpected Long Drive
+    </div>
+</div>
+
+<!-- 13 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:4100px;
+        left:48%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:4110px;
+        left:26%;
+        width:22%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:4000px; left:12%;"
+    onclick="openPopup(
+        '9th Mar 2020',
+        'Hyderabad Begins ✈️',
+        'Long distance started, but loving you never stopped feeling natural.'
+    )"
+>
+    <div class="memory-date">
+        9th Mar 2020
+    </div>
+
+    <div class="memory-title">
+        She Moving to Hyderabad
+    </div>
+</div>
+
+<!-- 14 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:4400px;
+        left:58%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:4410px;
+        left:58%;
+        width:16%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:4380px; right:12%;"
+    onclick="openPopup(
+        '11th Mar 2020',
+        'First Day at Office 🏢',
+        'Jyothi Pinnacle building, started her corporate Journey. How proud I was feeling.'
+    )"
+>
+    <div class="memory-date">
+        11th Mar 2020
+    </div>
+
+    <div class="memory-title">
+        First Day at Corporate
+    </div>
+</div>
+
+<!-- 15 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:4700px;
+        left:46%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:4710px;
+        left:26%;
+        width:20%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:4670px; left:12%;"
+    onclick="openPopup(
+        '19th Apr 2020',
+        'First Bangs Cut 💇🏻‍♀️',
+        'She got herself a bangs cut, the cutest I fell hard for.'
+    )"
+>
+    <div class="memory-date">
+        19th Apr 2020
+    </div>
+
+    <div class="memory-title">
+        First Bangs Cut
+    </div>
+</div>
+
+<!-- 16 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:5000px;
+        left:42%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:5010px;
+        left:43%;
+        width:32%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:4980px; right:10%;"
+    onclick="openPopup(
+        '13th Oct 2021',
+        'First Trek Together ⛰️',
+        'Kareri trek became one of the most beautiful memories because somehow with you every difficult journey felt easier.'
+    )"
+>
+    <div class="memory-date">
+        13th Oct 2021
+    </div>
+
+    <div class="memory-title">
+        First Trek Together
+    </div>
+</div>
+
+<!-- 17 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:5300px;
+        left:54%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:5310px;
+        left:24%;
+        width:30%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:5260px; left:10%;"
+    onclick="openPopup(
+        'Sep 2023 - Jun 2024',
+        'You Were My Strongest Pillar ❤️',
+        'During one of the hardest phases of my life, you stood beside me in every possible way. From emotional support to financial support, you carried me when I was struggling within myself. Many times I felt like a loser, but you never made me feel small. You silently kept believing in me even when I had stopped believing in myself. Looking back now, I realize how pure your love really was.'
+    )"
+>
+    <div class="memory-date">
+        Sep 2023 - Jun 2024
+    </div>
+
+    <div class="memory-title">
+        You Supported Me Like a Pillar ❤️
+    </div>
+</div>
+
+<!-- 18 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:5600px;
+        left:56.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:5610px;
+        left:56.5%;
+        width:20%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:5570px; right:10%;"
+    onclick="openPopup(
+        '17th Nov 2024',
+        'HornOk Together 🎶',
+        'Attending HornOk together with Shagun and Manan felt so warm and alive. Watching you enjoy every moment made the night even more special.'
+    )"
+>
+    <div class="memory-date">
+        17th Nov 2024
+    </div>
+
+    <div class="memory-title">
+        First HornOk Together
+    </div>
+</div>
+
+<!-- 19 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:5900px;
+        left:41.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:5910px;
+        left:26%;
+        width:16%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:5870px; left:12%;"
+    onclick="openPopup(
+        '6th Dec 2024',
+        'Marriage Function 🥰',
+        'Attending that marriage together made me silently dream about a future where someday it would be us standing together forever.'
+    )"
+>
+    <div class="memory-date">
+        6th Dec 2024
+    </div>
+
+    <div class="memory-title">
+        Marriage Function Together
+    </div>
+</div>
+
+<!-- 20 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:6200px;
+        left:47%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:6210px;
+        left:48%;
+        width:27%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:6170px; right:10%;"
+    onclick="openPopup(
+        '23rd Jan 2025',
+        'Humayuns Tomb 🛕',
+        'Our second visit to Humayuns Tomb felt peaceful and beautiful because you genuinely loved those old monuments and every little picnic moment with you felt magical.'
+    )"
+>
+    <div class="memory-date">
+        23rd Jan 2025
+    </div>
+
+    <div class="memory-title">
+        Humayuns Tomb Again
+    </div>
+</div>
+
+<!-- 21 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:6500px;
+        left:57.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:6510px;
+        left:26%;
+        width:32%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:6470px; left:12%;"
+    onclick="openPopup(
+        '5th Feb 2025',
+        'First Ever Airpods 🎧',
+        'You gifted me Airpods with your whole heart even knowing how expensive they were. It was never about the gift, it was about your love behind it.'
+    )"
+>
+    <div class="memory-date">
+        5th Feb 2025
+    </div>
+
+    <div class="memory-title">
+        First Ever Airpods
+    </div>
+</div>
+
+<!-- 22 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:6800px;
+        left:49%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:6810px;
+        left:50%;
+        width:24%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:6770px; right:12%;"
+    onclick="openPopup(
+        '11th Feb 2025',
+        'Booked Our Car 🚘',
+        'Without you this dream would never have felt possible. Booking the car together felt like building a future side by side.'
+    )"
+>
+    <div class="memory-date">
+        11th Feb 2025
+    </div>
+
+    <div class="memory-title">
+        Booked the Car Together
+    </div>
+</div>
+
+<!-- 23 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:7100px;
+        left:41.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:7110px;
+        left:26%;
+        width:16%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:7070px; left:11%;"
+    onclick="openPopup(
+        '16th Feb 2025',
+        'First Langar Together 🙏',
+        'Our first langar together felt peaceful and warm. I still laugh remembering the sevak saying Kahi chadd ke nahi jayegi, choti ji bachi nahi hai.'
+    )"
+>
+    <div class="memory-date">
+        16th Feb 2025
+    </div>
+
+    <div class="memory-title">
+        First Langar Together
+    </div>
+</div>
+
+<!-- 24 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:7300px;
+        left:48%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:7310px;
+        left:48%;
+        width:28%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:7250px; right:10%;"
+    onclick="openPopup(
+        '4th Aug 2025',
+        'Our Parents Meet ❤️',
+        'That day I genuinely felt like life was finally moving towards us. I was on cloud nine seeing our parents meet.'
+    )"
+>
+    <div class="memory-date">
+        4th Aug 2025
+    </div>
+
+    <div class="memory-title">
+        Our Parents Meet
+    </div>
+</div>
+
+<!-- 25 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:7700px;
+        left:57.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:7710px;
+        left:27%;
+        width:31%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:7670px; left:12%;"
+    onclick="openPopup(
+        '3rd Oct 2025',
+        'Comedy Show 😂',
+        'Watching Samay Rainas show together was fun but honestly the best part was watching you laugh endlessly and enjoy every second.'
+    )"
+>
+    <div class="memory-date">
+        3rd Oct 2025
+    </div>
+
+    <div class="memory-title">
+        First Comedy Show Together
+    </div>
+</div>
+
+<!-- 26 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:8000px;
+        left:42%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:8010px;
+        left:43%;
+        width:32%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:7970px; right:10%;"
+    onclick="openPopup(
+        '1st Nov 2025',
+        'Luxury Bag 👜',
+        'You gifted me my first luxury bag the moment I got my new job. Your heart is genuinely one of the purest things I have ever known.'
+    )"
+>
+    <div class="memory-date">
+        1st Nov 2025
+    </div>
+
+    <div class="memory-title">
+        First Luxury Bag
+    </div>
+</div>
+
+<!-- 27 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:8300px;
+        left:45.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:8310px;
+        left:26%;
+        width:20%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:8270px; left:12%;"
+    onclick="openPopup(
+        '30th Nov 2025',
+        'International Comedian Show 🥳',
+        'That comic show trip together felt like a different world altogether, that late night escape. I secretly wished for many more travels and memories with you.'
+    )"
+>
+    <div class="memory-date">
+        30th Nov 2025
+    </div>
+
+    <div class="memory-title">
+        International Comic Show
+    </div>
+</div>
+
+<!-- 28 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:8600px;
+        left:56.5%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:8610px;
+        left:57%;
+        width:24%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:8570px; right:10%;"
+    onclick="openPopup(
+        '1st Jan 2026',
+        'Things Changed 💔',
+        'You went to Udaipur and I went to Mahakaleshwar. Somewhere during those months, things slowly started changing between us emotionally.'
+    )"
+>
+    <div class="memory-date">
+        1st Jan 2026
+    </div>
+
+    <div class="memory-title">
+        It Changed
+    </div>
+</div>
+
+<!-- 29 -->
+
+<div
+    class="memory-dot"
+    style="
+        top:8900px;
+        left:52%;
+    "
+></div>
+
+<div
+    class="connector"
+    style="
+        top:8910px;
+        left:26%;
+        width:26%;
+    "
+></div>
+
+<div
+    class="memory-card"
+    style="top:8870px; left:12%;"
+    onclick="openPopup(
+        '13th May 2026',
+        'First Time No Contact 💔',
+        'For the first time in so many years, there is no way left for me to even tell you that I love you or that I miss you. The silence feels heavy. I understand now how painful loneliness can become when the person who once felt like home is suddenly gone. (No contact for 24+ Hrs)'
+    )"
+>
+    <div class="memory-date">
+        13th May 2026
+    </div>
+
+    <div class="memory-title">
+        First Time No Contact 💔
+    </div>
+</div>
+
+<!-- JOURNEY CONTINUES TEXT -->
+
+<div
+    style="
+        position:absolute;
+        top:9365px;
+        left:50%;
+        transform:translateX(-50%);
+        color:white;
+        font-size:24px;
+        font-family:'Poppins', sans-serif;
+        font-weight:600;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        text-shadow:
+            0 0 10px rgba(255,255,255,0.6),
+            0 0 25px rgba(255,105,180,0.5);
+        opacity:0.95;
+        z-index:20;
+        animation:journeyGlow 3s ease-in-out infinite;
+    "
+>
+    Journey Continues ✨
+</div>
+
+<!-- FINAL ENDING ICON -->
+
+<div
+    class="memory-dot final-love-dot"
+    style="
+        top:9450px;
+        left:50%;
+        transform:translateX(-50%);
+        width:90px;
+        height:90px;
+        border-radius:50%;
+        background:rgba(255,255,255,0.08);
+        border:2px solid rgba(255,255,255,0.25);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        backdrop-filter:blur(10px);
+        box-shadow:
+            0 0 25px rgba(255,255,255,0.15),
+            0 0 50px rgba(255,105,180,0.25);
+        transition:all 0.4s ease;
+        z-index:20;
+        animation:pulseLove 2.5s infinite;
+    "
+    onclick="playEndingMusic();openPopup(
+        'Forever & Always ❤️',
+        'A Note From My Heart',
+        'These last few months made me realize how emotionally absent I had become. Not intentionally, but by not showing up when you needed me the most. I kept thinking things would heal on their own while you were silently carrying emotions alone. You loved me deeply and purely, and today while writing this I realize how much I failed in supporting the person who stood beside me for years. I never wanted to make you feel alone. I never wanted to become the reason behind your pain. Maybe I realized everything too late, but every memory here is real and precious to me. Through this journey I just want to say, I am deeply sorry. I love you endlessly and if life ever gives us another chance, my actions will always speak louder than my words. It is Nanha promise to you. ❤️'
+    )"
+>
+    <img
+        src="https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/ours.png"
+        style="
+            width:80px;
+            height:120px;
+            filter:drop-shadow(0 0 12px rgba(255,255,255,0.8));
+        "
+    >
+</div>
+
+<!-- MADE WITH LOVE -->
+
+<div
+    style="
+        position:absolute;
+        top:9800px;
+        width:100%;
+        text-align:center;
+        font-size:18px;
+        color:rgba(255,255,255,0.75);
+        font-family:'Poppins', sans-serif;
+        letter-spacing:2px;
+        text-shadow:0 0 10px rgba(255,255,255,0.25);
+    "
+>
+    Made with Love 💖
+</div>
+
+<style>
+
+@keyframes pulseLove {
+
+    0%{
+        transform:translateX(-50%) scale(1);
+        box-shadow:
+            0 0 20px rgba(255,255,255,0.12),
+            0 0 40px rgba(255,105,180,0.2);
+    }
+
+    50%{
+        transform:translateX(-50%) scale(1.08);
+        box-shadow:
+            0 0 35px rgba(255,255,255,0.25),
+            0 0 70px rgba(255,105,180,0.45);
+    }
+
+    100%{
+        transform:translateX(-50%) scale(1);
+        box-shadow:
+            0 0 20px rgba(255,255,255,0.12),
+            0 0 40px rgba(255,105,180,0.2);
+    }
+}
+
+@keyframes journeyGlow {
+
+    0%{
+        opacity:0.7;
+        transform:translateX(-50%) scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:translateX(-50%) scale(1.05);
+    }
+
+    100%{
+        opacity:0.7;
+        transform:translateX(-50%) scale(1);
+    }
+}
+
+.final-love-dot:hover{
+    transform:translateX(-50%) scale(1.12) !important;
+}
+
+</style>
+
+<style>
+@keyframes pulseLove {
+    0%{
+        transform:translateX(-50%) scale(1);
+        box-shadow:
+            0 0 20px rgba(255,255,255,0.12),
+            0 0 40px rgba(255,105,180,0.2);
+    }
+
+    50%{
+        transform:translateX(-50%) scale(1.08);
+        box-shadow:
+            0 0 35px rgba(255,255,255,0.25),
+            0 0 70px rgba(255,105,180,0.45);
+    }
+
+    100%{
+        transform:translateX(-50%) scale(1);
+        box-shadow:
+            0 0 20px rgba(255,255,255,0.12),
+            0 0 40px rgba(255,105,180,0.2);
+    }
+}
+
+.final-love-dot:hover{
+    transform:translateX(-50%) scale(1.12) !important;
+}
+</style>
+
+</section>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-card">
+
+        <div class="close-btn" onclick="closePopup()">
+            ✖
+        </div>
+
+        <div class="popup-date" id="popupDate"></div>
+
+        <div class="popup-title" id="popupTitle"></div>
+
+        <div class="popup-text" id="popupText"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* BACKGROUND IMAGES */
+
+const backgrounds = [
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/chatting.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/trekking.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/starbucks.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/driving.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/happy1111wish.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/momos.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/together.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/all_in_one.png",
+
+"https://raw.githubusercontent.com/mrenigmatic-24/songs/refs/heads/main/ours_together.JPG"
+];
+
+let bgIndex = 0;
+
+/* POPUP */
+
+function openPopup(date,title,text){
+
+    /* STOP ALL SONGS FIRST */
+    songs.forEach(song => {
+        song.pause();
+        song.currentTime = 0;
+    });
+
+    /* FIND CLICKED CARD */
+    const clickedCard = event.currentTarget;
+    playCardSong(clickedCard);
+    /* PLAY ASSIGNED SONG */
+    const assignedSong = cardSongMap.get(clickedCard);
+
+    if (assignedSong) {
+        assignedSong.volume = 0.7;
+        assignedSong.play();
+    }
+
+    document.getElementById("popup").classList.add("show");
+
+    document.getElementById("popupDate").innerHTML = date;
+
+    document.getElementById("popupTitle").innerHTML = title;
+
+    document.getElementById("popupText").innerHTML = text;
+
+    /* CHANGE BACKGROUND */
+
+    bgIndex++;
+
+    if(bgIndex >= backgrounds.length){
+
+        bgIndex = 0;
+
+    }
+
+    document.querySelector(".main").style.background = `
+    linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.55)),
+    url('${backgrounds[bgIndex]}')
+    `;
+
+    document.querySelector(".main").style.backgroundSize = "cover";
+
+    document.querySelector(".main").style.backgroundAttachment = "fixed";
+
+    document.querySelector(".main").style.backgroundPosition = "center";
+
+}
+
+/* CLOSE POPUP */
+
+function closePopup(){
+
+    document.getElementById("popup").classList.remove("show");
+
+}
+
+/* HOVER COUPLE */
+
+const hoverCouple = document.getElementById("hoverCouple");
+
+document.addEventListener("mousemove",(e)=>{
+
+    hoverCouple.style.left = e.clientX + "px";
+
+    hoverCouple.style.top = e.clientY + "px";
+
+});
+
+
+</script>
+
+
+<audio id="song1" src="https://github.com/mrenigmatic-24/songs/raw/refs/heads/main/Until%20I%20Found%20You.mp3"></audio>
+<audio id="song2" src="https://github.com/mrenigmatic-24/songs/raw/refs/heads/main/Photograph-Ed_Sheeran.mp3"></audio>
+<audio id="song3" src="https://github.com/mrenigmatic-24/songs/raw/refs/heads/main/Photograph-Ed_Sheeran.mp3"></audio>
+<button id ="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+
+<script>
+
+const songs = [
+    document.getElementById("song1"),
+    document.getElementById("song2"),
+    document.getElementById("song3")
+];
+
+/* STORE SONG FOR EVERY CARD */
+const cardSongMap = new Map();
+
+/* GET ALL MEMORY CARDS */
+const memoryCards = document.querySelectorAll(".memory-card");
+
+/* ASSIGN RANDOM SONG TO EACH CARD ONLY ONCE */
+memoryCards.forEach((card) => {
+
+    const randomSong =
+        songs[Math.floor(Math.random() * songs.length)];
+
+    cardSongMap.set(card, randomSong);
+
+});
+
+/* CURRENT PLAYING SONG */
+let currentPlayingSong = null;
+
+const musicBtn = document.getElementById("musicToggle");
+
+/* PLAY SONG WHEN CARD IS CLICKED */
+
+function playCardSong(card){
+
+    /* STOP OLD SONG */
+    songs.forEach(song => {
+        song.pause();
+    });
+
+    const assignedSong = cardSongMap.get(card);
+
+    if(assignedSong){
+
+        currentPlayingSong = assignedSong;
+
+        assignedSong.play();
+
+        musicBtn.innerHTML = "🔊";
+    }
+}
+
+/* TOGGLE PLAY / PAUSE */
+
+function toggleMusic(){
+
+    if(!currentPlayingSong) return;
+
+    if(currentPlayingSong.paused){
+
+        currentPlayingSong.play();
+
+        musicBtn.innerHTML = "🔊";
+
+    }else{
+
+        currentPlayingSong.pause();
+
+        musicBtn.innerHTML = "🔈";
+    }
+}
+
+</script>
+<script>
+
+/* SPECIAL ENDING SONG */
+const endingSong = document.getElementById("song1");
+
+/* PLAY MUSIC FOR ENDING ICON */
+
+function playEndingMusic(){
+
+    /* STOP ALL SONGS */
+    songs.forEach(song => {
+        song.pause();
+    });
+
+    endingSong.currentTime = 0;
+
+    endingSong.play();
+
+    currentPlayingSong = endingSong;
+
+    musicBtn.innerHTML = "🔊";
+}
+
+</script>
+
+<script>
+
+document.addEventListener(
+    "touchstart",
+    function(){},
+    true
+);
+
+</script>
+
+</body>
+</html>
